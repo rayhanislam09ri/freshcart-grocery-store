@@ -1,0 +1,93 @@
+const categories = [
+  { name: "Vegetables", icon: "🥬" }, { name: "Fruits", icon: "🍎" },
+  { name: "Rice & Oil", icon: "🍚" }, { name: "Dairy", icon: "🥛" },
+  { name: "Snacks", icon: "🍪" }, { name: "Household", icon: "🧼" },
+];
+
+const products = [
+  { id: 1, name: "Fresh Tomato", cat: "Vegetables", icon: "🍅", unit: "1 kg", price: 80, old: 100 },
+  { id: 2, name: "Green Chili", cat: "Vegetables", icon: "🌶️", unit: "250 g", price: 45, old: 60 },
+  { id: 3, name: "Banana (Sagor)", cat: "Fruits", icon: "🍌", unit: "12 pcs", price: 120, old: 140 },
+  { id: 4, name: "Apple", cat: "Fruits", icon: "🍎", unit: "1 kg", price: 320, old: 360 },
+  { id: 5, name: "Miniket Rice", cat: "Rice & Oil", icon: "🍚", unit: "5 kg", price: 390, old: 430 },
+  { id: 6, name: "Soybean Oil", cat: "Rice & Oil", icon: "🫒", unit: "2 litre", price: 340, old: 380 },
+  { id: 7, name: "Fresh Milk", cat: "Dairy", icon: "🥛", unit: "1 litre", price: 90, old: 100 },
+  { id: 8, name: "Farm Eggs", cat: "Dairy", icon: "🥚", unit: "12 pcs", price: 150, old: 170 },
+  { id: 9, name: "Butter Cookies", cat: "Snacks", icon: "🍪", unit: "300 g", price: 110, old: 130 },
+  { id: 10, name: "Laundry Soap", cat: "Household", icon: "🧼", unit: "500 g", price: 75, old: 90 },
+];
+
+let activeCat = "All";
+const cart = new Map();
+const $ = (s) => document.querySelector(s);
+
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+function renderCats() {
+  $("#cats").innerHTML = [{ name: "All", icon: "🛒" }, ...categories]
+    .map(c => `<div class="cat ${c.name === activeCat ? "active" : ""}" data-cat="${c.name}">
+      <span class="icon">${c.icon}</span>${c.name}</div>`).join("");
+  document.querySelectorAll(".cat").forEach(el =>
+    el.addEventListener("click", () => { activeCat = el.dataset.cat; renderCats(); renderProducts(); }));
+}
+
+function renderProducts() {
+  const q = $("#search").value.trim().toLowerCase();
+  const list = products.filter(p =>
+    (activeCat === "All" || p.cat === activeCat) && p.name.toLowerCase().includes(q));
+  $("#grid").innerHTML = list.map(p => `
+    <article class="card">
+      <div class="icon">${p.icon}</div>
+      <h3>${p.name}</h3><small>${p.cat} · ${p.unit}</small>
+      <div class="price"><b>৳${p.price}</b><s>৳${p.old}</s></div>
+      <button data-add="${p.id}">Add to cart</button>
+    </article>`).join("");
+  $("#empty").hidden = list.length > 0;
+  document.querySelectorAll("[data-add]").forEach(b =>
+    b.addEventListener("click", () => addToCart(+b.dataset.add)));
+}
+
+function addToCart(id) {
+  cart.set(id, (cart.get(id) || 0) + 1);
+  renderCart();
+  toast("Added to cart");
+}
+
+function renderCart() {
+  let count = 0, total = 0;
+  $("#cartItems").innerHTML = [...cart.entries()].map(([id, qty]) => {
+    const p = products.find(x => x.id === id);
+    count += qty; total += p.price * qty;
+    return `<div class="item"><div><b>${p.icon} ${p.name}</b><br><small>৳${p.price} × ${qty}</small></div>
+      <div class="qty"><button data-dec="${id}">−</button> ${qty} <button data-inc="${id}">+</button></div></div>`;
+  }).join("") || "<p>Your cart is empty.</p>";
+  $("#cartCount").textContent = count;
+  $("#cartTotal").textContent = "৳" + total;
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => addToCart(+b.dataset.inc));
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => {
+    const id = +b.dataset.dec, qty = cart.get(id) - 1;
+    qty <= 0 ? cart.delete(id) : cart.set(id, qty);
+    renderCart();
+  });
+}
+
+$("#search").addEventListener("input", renderProducts);
+$("#searchBtn").onclick = () => { $("#search").focus(); $("#products").scrollIntoView({ behavior: "smooth" }); };
+$("#cartBtn").onclick = () => $("#drawer").classList.add("open");
+$("#closeCart").onclick = () => $("#drawer").classList.remove("open");
+$("#menuBtn").onclick = () => $("#nav").classList.toggle("open");
+$("#copyCode").onclick = async () => { await navigator.clipboard.writeText("FRESH15"); toast("Code copied: FRESH15"); };
+$("#checkout").onclick = () => {
+  if (!cart.size) return toast("Cart is empty");
+  cart.clear(); renderCart(); $("#drawer").classList.remove("open");
+  toast("Order placed. Thank you!");
+};
+
+renderCats();
+renderProducts();
+renderCart();
