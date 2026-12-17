@@ -18,6 +18,7 @@ const products = [
 ];
 
 const ratings = {1:[4.8,124],2:[4.6,58],3:[4.9,210],4:[4.7,96],5:[4.8,180],6:[4.5,73],7:[4.9,240],8:[4.7,132],9:[4.6,64],10:[4.4,41]};
+const stock = {1:24,2:8,3:30,4:15,5:12,6:9,7:40,8:18,9:6,10:0};
 let activeCat = "All";
 const cart = new Map();
 const $ = (s) => document.querySelector(s);
@@ -48,7 +49,8 @@ function renderProducts() {
       <h3>${p.name}</h3><small>${p.cat} · ${p.unit}</small>
       <p class="rating">★ ${ratings[p.id][0]} <span>(${ratings[p.id][1]} reviews)</span></p>
       <div class="price"><b>৳${p.price}</b><s>৳${p.old}</s></div>
-      <button data-add="${p.id}">Add to cart</button>
+      <p class="stock ${stock[p.id] === 0 ? "out" : stock[p.id] <= 8 ? "low" : ""}">${stock[p.id] === 0 ? "Out of stock" : stock[p.id] <= 8 ? "Only " + stock[p.id] + " left" : "In stock"}</p>
+      <button data-add="${p.id}" ${stock[p.id] === 0 ? "disabled" : ""}>${stock[p.id] === 0 ? "Out of stock" : "Add to cart"}</button>
     </article>`).join("");
   $("#empty").hidden = list.length > 0;
   document.querySelectorAll("[data-add]").forEach(b =>
@@ -56,6 +58,7 @@ function renderProducts() {
 }
 
 function addToCart(id) {
+  if (!stock[id]) return toast("Sorry, this item is out of stock");
   cart.set(id, (cart.get(id) || 0) + 1);
   renderCart();
   toast("Added to cart");

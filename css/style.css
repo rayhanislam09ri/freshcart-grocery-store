@@ -50,3 +50,6 @@ footer small{grid-column:1/-1;color:#94a3b8}
 .badge{position:absolute;top:.8rem;left:.8rem;background:#dc2626;color:#fff;font-size:.75rem;font-weight:800;padding:.2rem .55rem;border-radius:999px}
 .rating{color:#f59e0b;font-weight:700;margin-top:.35rem;font-size:.9rem}
 .rating span{color:var(--muted);font-weight:400}
+.stock{color:var(--green);font-size:.85rem;font-weight:600;margin-bottom:.6rem}
+.stock.low{color:#d97706}.stock.out{color:#dc2626}
+.card button:disabled{background:#cbd5e1;cursor:not-allowed}
