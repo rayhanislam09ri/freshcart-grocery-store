@@ -20,6 +20,7 @@ const products = [
 const ratings = {1:[4.8,124],2:[4.6,58],3:[4.9,210],4:[4.7,96],5:[4.8,180],6:[4.5,73],7:[4.9,240],8:[4.7,132],9:[4.6,64],10:[4.4,41]};
 const stock = {1:24,2:8,3:30,4:15,5:12,6:9,7:40,8:18,9:6,10:0};
 let activeCat = "All";
+let sortBy = "featured";
 const cart = new Map();
 const $ = (s) => document.querySelector(s);
 
@@ -42,6 +43,10 @@ function renderProducts() {
   const q = $("#search").value.trim().toLowerCase();
   const list = products.filter(p =>
     (activeCat === "All" || p.cat === activeCat) && p.name.toLowerCase().includes(q));
+  if (sortBy === "price-low") list.sort((a, b) => a.price - b.price);
+  if (sortBy === "price-high") list.sort((a, b) => b.price - a.price);
+  if (sortBy === "name") list.sort((a, b) => a.name.localeCompare(b.name));
+  if (sortBy === "rating") list.sort((a, b) => ratings[b.id][0] - ratings[a.id][0]);
   $("#grid").innerHTML = list.map(p => `
     <article class="card">
       <span class="badge">-${Math.round((1 - p.price / p.old) * 100)}%</span>
@@ -83,6 +88,7 @@ function renderCart() {
 }
 
 $("#search").addEventListener("input", renderProducts);
+$("#sort").addEventListener("change", (e) => { sortBy = e.target.value; renderProducts(); });
 $("#searchBtn").onclick = () => { $("#search").focus(); $("#products").scrollIntoView({ behavior: "smooth" }); };
 $("#cartBtn").onclick = () => $("#drawer").classList.add("open");
 $("#closeCart").onclick = () => $("#drawer").classList.remove("open");

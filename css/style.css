@@ -53,3 +53,5 @@ footer small{grid-column:1/-1;color:#94a3b8}
 .stock{color:var(--green);font-size:.85rem;font-weight:600;margin-bottom:.6rem}
 .stock.low{color:#d97706}.stock.out{color:#dc2626}
 .card button:disabled{background:#cbd5e1;cursor:not-allowed}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap}
+#sort{padding:.7rem 1rem;border:1px solid #cbd5e1;border-radius:999px;background:#fff;cursor:pointer}

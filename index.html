@@ -51,7 +51,14 @@
 
 <section id="products" class="section">
   <div class="row"><h2>Popular products</h2>
-    <input id="search" type="search" placeholder="Search products...">
+    <div class="tools"><input id="search" type="search" placeholder="Search products...">
+    <select id="sort" aria-label="Sort products">
+      <option value="featured">Sort: Featured</option>
+      <option value="price-low">Price: Low to High</option>
+      <option value="price-high">Price: High to Low</option>
+      <option value="name">Name: A to Z</option>
+      <option value="rating">Top rated</option>
+    </select></div>
   </div>
   <div class="grid" id="grid"></div>
   <p id="empty" class="empty" hidden>No product found. Try another name.</p>
