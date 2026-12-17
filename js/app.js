@@ -132,9 +132,22 @@ $("#promoBtn").onclick = () => {
 };
 $("#checkout").onclick = () => {
   if (!cart.size) return toast("Cart is empty");
-  cart.clear(); renderCart(); $("#drawer").classList.remove("open");
-  toast("Order placed. Thank you!");
+  $("#drawer").classList.remove("open");
+  $("#checkoutModal").hidden = false;
 };
+$("#closeModal").onclick = () => $("#checkoutModal").hidden = true;
+$("#checkoutForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = $("#coName").value.trim(), phone = $("#coPhone").value.trim(), addr = $("#coAddress").value.trim();
+  const err = name.length < 3 ? "Please enter your name."
+    : !/^01[3-9]\d{8}$/.test(phone) ? "Enter a valid Bangladeshi mobile number (01XXXXXXXXX)."
+    : addr.length < 10 ? "Please enter your full delivery address." : "";
+  $("#coError").textContent = err;
+  if (err) return;
+  cart.clear(); promoApplied = false; renderCart();
+  $("#checkoutModal").hidden = true;
+  toast("Order placed. Thank you, " + name.split(" ")[0] + "!");
+});
 
 renderCats();
 renderProducts();

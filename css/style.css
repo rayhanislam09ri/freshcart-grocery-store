@@ -65,3 +65,10 @@ footer small{grid-column:1/-1;color:#94a3b8}
 .ship p{font-size:.88rem;font-weight:600;color:var(--dark);margin-bottom:.4rem}
 .ship-bar{height:.6rem;background:#e2e8f0;border-radius:999px;overflow:hidden}
 #shipFill{height:100%;width:0;background:linear-gradient(90deg,#22c55e,#15803d);transition:width .4s}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:40;display:flex;align-items:center;justify-content:center;padding:1rem}
+.modal[hidden]{display:none}
+.modal-box{background:#fff;border-radius:1.2rem;padding:1.6rem;width:min(440px,100%);display:flex;flex-direction:column;gap:.9rem;max-height:92dvh;overflow:auto}
+.modal-box label{display:flex;flex-direction:column;gap:.35rem;font-weight:600;font-size:.92rem}
+.modal-box input,.modal-box textarea,.modal-box select{padding:.7rem .9rem;border:1px solid #cbd5e1;border-radius:.7rem;font:inherit}
+.modal-box .row button{border:0;background:#f1f5f9;border-radius:50%;width:2rem;height:2rem;cursor:pointer}
+.form-error{color:#dc2626;font-size:.88rem;min-height:1rem}
