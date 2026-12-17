@@ -144,9 +144,27 @@ $("#checkoutForm").addEventListener("submit", (e) => {
     : addr.length < 10 ? "Please enter your full delivery address." : "";
   $("#coError").textContent = err;
   if (err) return;
+  const items = [...cart.entries()].map(([id, qty]) => {
+    const p = products.find(x => x.id === id);
+    return { id, name: p.name, price: p.price, qty };
+  });
+  const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+  const discount = promoApplied && subtotal >= 1000 ? Math.round(subtotal * 0.15) : 0;
+  const delivery = subtotal - discount >= 1500 ? 0 : 60;
+  const order = {
+    id: "FC-" + Date.now().toString(36).toUpperCase(),
+    date: new Date().toISOString(), name, phone, address: addr,
+    payment: $("#coPayment").value, items, subtotal, discount, delivery,
+    total: subtotal - discount + delivery, status: "Pending"
+  };
+  const orders = JSON.parse(localStorage.getItem("freshcart_orders") || "[]");
+  orders.push(order);
+  localStorage.setItem("freshcart_orders", JSON.stringify(orders));
   cart.clear(); promoApplied = false; renderCart();
-  $("#checkoutModal").hidden = true;
-  toast("Order placed. Thank you, " + name.split(" ")[0] + "!");
+  $("#orderSuccess").hidden = false;
+  $("#orderSuccess").innerHTML = "✅ <b>Order placed successfully!</b><br>Order ID: <b>" + order.id +
+    "</b><br>Total: ৳" + order.total + " (" + order.payment + ")<br>Delivery within 45 minutes to your address.";
+  toast("Order " + order.id + " placed. Thank you!");
 });
 
 renderCats();
