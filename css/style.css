@@ -73,3 +73,6 @@ footer small{grid-column:1/-1;color:#94a3b8}
 .modal-box .row button{border:0;background:#f1f5f9;border-radius:50%;width:2rem;height:2rem;cursor:pointer}
 .form-error{color:#dc2626;font-size:.88rem;min-height:1rem}
 .order-success{background:#f0fdf4;border:1px solid #bbf7d0;color:var(--dark);border-radius:.9rem;padding:1rem;line-height:1.6}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.info{background:var(--card);border:1px solid #e2e8f0;border-radius:1rem;padding:1.4rem}
+.info span{font-size:2rem}.info h3{margin:.6rem 0 .3rem;color:var(--dark)}.info p{color:#475569;font-size:.94rem;line-height:1.55}
