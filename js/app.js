@@ -17,6 +17,7 @@ const products = [
   { id: 10, name: "Laundry Soap", cat: "Household", icon: "🧼", unit: "500 g", price: 75, old: 90 },
 ];
 
+const ratings = {1:[4.8,124],2:[4.6,58],3:[4.9,210],4:[4.7,96],5:[4.8,180],6:[4.5,73],7:[4.9,240],8:[4.7,132],9:[4.6,64],10:[4.4,41]};
 let activeCat = "All";
 const cart = new Map();
 const $ = (s) => document.querySelector(s);
@@ -42,8 +43,10 @@ function renderProducts() {
     (activeCat === "All" || p.cat === activeCat) && p.name.toLowerCase().includes(q));
   $("#grid").innerHTML = list.map(p => `
     <article class="card">
+      <span class="badge">-${Math.round((1 - p.price / p.old) * 100)}%</span>
       <div class="icon">${p.icon}</div>
       <h3>${p.name}</h3><small>${p.cat} · ${p.unit}</small>
+      <p class="rating">★ ${ratings[p.id][0]} <span>(${ratings[p.id][1]} reviews)</span></p>
       <div class="price"><b>৳${p.price}</b><s>৳${p.old}</s></div>
       <button data-add="${p.id}">Add to cart</button>
     </article>`).join("");
