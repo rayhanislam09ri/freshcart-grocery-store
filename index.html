@@ -138,6 +138,23 @@
     <button class="btn full" type="submit">Place order</button>
   </form>
 </div>
+<button id="chatBtn" aria-label="Open AI Assistant">💬</button>
+<div class="chat" id="chatPanel" hidden>
+  <div class="chat-head"><b>🤖 FreshCart AI Assistant</b><button id="chatClose" aria-label="Close chat">✕</button></div>
+  <div class="chat-msgs" id="chatMsgs">
+    <p class="msg bot">Assalamu alaikum! 👋 I am your FreshCart assistant. Ask me about product prices, delivery or offers — Bangla or English.</p>
+  </div>
+  <div class="chat-quick">
+    <button data-q="Delivery charge koto?">Delivery charge</button>
+    <button data-q="Offer ache?">Today's offer</button>
+    <button data-q="Rice er dam koto?">Rice price</button>
+    <button data-q="How to order?">How to order</button>
+  </div>
+  <form class="chat-form" id="chatForm">
+    <input id="chatInput" placeholder="Type your question..." autocomplete="off">
+    <button type="submit">Send</button>
+  </form>
+</div>
 <div class="toast" id="toast"></div>
 <script src="js/app.js"></script>
 </body>

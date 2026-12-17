@@ -84,3 +84,17 @@ footer small{grid-column:1/-1;color:#94a3b8}
 #newsletter input{flex:1;padding:.65rem .9rem;border:1px solid #334155;border-radius:.7rem;background:#1e293b;color:#fff;min-width:0}
 #newsletter button{background:var(--green);color:#fff;border:0;padding:.65rem 1.1rem;border-radius:.7rem;font-weight:700;cursor:pointer}
 #newsMsg{font-size:.85rem;margin-top:.5rem;color:#86efac}
+#chatBtn{position:fixed;bottom:1.2rem;right:1.2rem;width:3.6rem;height:3.6rem;border-radius:50%;border:0;background:var(--green);font-size:1.5rem;cursor:pointer;box-shadow:0 10px 25px rgba(21,128,61,.4);z-index:35}
+.chat{position:fixed;bottom:5.4rem;right:1.2rem;width:min(360px,92vw);height:min(500px,75dvh);background:#fff;border-radius:1.2rem;box-shadow:0 25px 50px rgba(0,0,0,.25);z-index:35;display:flex;flex-direction:column;overflow:hidden}
+.chat[hidden]{display:none}
+.chat-head{background:var(--dark);color:#fff;padding:1rem;display:flex;justify-content:space-between;align-items:center}
+.chat-head button{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:50%;width:1.9rem;height:1.9rem;cursor:pointer}
+.chat-msgs{flex:1;overflow:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem;background:#f7faf5}
+.msg{max-width:85%;padding:.65rem .9rem;border-radius:1rem;line-height:1.5;font-size:.92rem}
+.msg.bot{background:#fff;border:1px solid #e2e8f0;align-self:flex-start}
+.msg.user{background:var(--green);color:#fff;align-self:flex-end}
+.chat-quick{display:flex;gap:.4rem;flex-wrap:wrap;padding:.6rem .8rem;border-top:1px solid #e2e8f0}
+.chat-quick button{border:1px solid #bbf7d0;background:#f0fdf4;color:var(--dark);border-radius:999px;padding:.35rem .8rem;cursor:pointer;font-size:.82rem;font-weight:600}
+.chat-form{display:flex;gap:.5rem;padding:.8rem;border-top:1px solid #e2e8f0}
+.chat-form input{flex:1;padding:.65rem .9rem;border:1px solid #cbd5e1;border-radius:999px;min-width:0}
+.chat-form button{background:var(--green);color:#fff;border:0;border-radius:999px;padding:.65rem 1.2rem;font-weight:700;cursor:pointer}

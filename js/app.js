@@ -54,6 +54,30 @@ function renderCats() {
   toast("Newsletter subscription successful");
 });
 
+function addMsg(text, who) {
+  const p = document.createElement("p");
+  p.className = "msg " + who;
+  p.textContent = text;
+  $("#chatMsgs").appendChild(p);
+  $("#chatMsgs").scrollTop = $("#chatMsgs").scrollHeight;
+}
+function botReply(q) {
+  return "Thanks for your message! Our team will reply soon. Meanwhile you can browse products above.";
+}
+function sendChat(text) {
+  if (!text.trim()) return;
+  addMsg(text, "user");
+  setTimeout(() => addMsg(botReply(text.toLowerCase()), "bot"), 400);
+}
+$("#chatBtn").onclick = () => { $("#chatPanel").hidden = false; $("#chatInput").focus(); };
+$("#chatClose").onclick = () => $("#chatPanel").hidden = true;
+$("#chatForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  sendChat($("#chatInput").value);
+  $("#chatInput").value = "";
+});
+document.querySelectorAll("[data-q]").forEach(b => b.onclick = () => sendChat(b.dataset.q));
+
 renderCats(); renderProducts(); }));
 }
 
