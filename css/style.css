@@ -76,3 +76,4 @@ footer small{grid-column:1/-1;color:#94a3b8}
 .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
 .info{background:var(--card);border:1px solid #e2e8f0;border-radius:1rem;padding:1.4rem}
 .info span{font-size:2rem}.info h3{margin:.6rem 0 .3rem;color:var(--dark)}.info p{color:#475569;font-size:.94rem;line-height:1.55}
+.review footer{background:none;padding:0;display:block;margin-top:.8rem;color:var(--muted);font-size:.9rem}
