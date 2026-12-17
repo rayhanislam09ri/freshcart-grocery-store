@@ -39,7 +39,22 @@ function renderCats() {
     .map(c => `<div class="cat ${c.name === activeCat ? "active" : ""}" data-cat="${c.name}">
       <span class="icon">${c.icon}</span>${c.name}</div>`).join("");
   document.querySelectorAll(".cat").forEach(el =>
-    el.addEventListener("click", () => { activeCat = el.dataset.cat; renderCats(); renderProducts(); }));
+    el.addEventListener("click", () => { activeCat = el.dataset.cat; $("#newsletter").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const email = $("#newsEmail").value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    $("#newsMsg").textContent = "Please enter a valid email address.";
+    return;
+  }
+  const subs = JSON.parse(localStorage.getItem("freshcart_subscribers") || "[]");
+  if (!subs.includes(email)) subs.push(email);
+  localStorage.setItem("freshcart_subscribers", JSON.stringify(subs));
+  $("#newsMsg").textContent = "Subscribed! Fresh offers will reach " + email;
+  $("#newsEmail").value = "";
+  toast("Newsletter subscription successful");
+});
+
+renderCats(); renderProducts(); }));
 }
 
 function renderProducts() {
