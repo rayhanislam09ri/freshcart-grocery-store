@@ -21,6 +21,7 @@ const ratings = {1:[4.8,124],2:[4.6,58],3:[4.9,210],4:[4.7,96],5:[4.8,180],6:[4.
 const stock = {1:24,2:8,3:30,4:15,5:12,6:9,7:40,8:18,9:6,10:0};
 let activeCat = "All";
 let sortBy = "featured";
+let promoApplied = false;
 const cart = new Map(JSON.parse(localStorage.getItem("freshcart_cart") || "[]")
   .filter(([id]) => products.some(p => p.id === id)));
 const wishlist = new Set(JSON.parse(localStorage.getItem("freshcart_wishlist") || "[]"));
@@ -91,8 +92,12 @@ function renderCart() {
     return `<div class="item"><div><b>${p.icon} ${p.name}</b><br><small>৳${p.price} × ${qty}</small></div>
       <div class="qty"><button data-dec="${id}">−</button> ${qty} <button data-inc="${id}">+</button></div></div>`;
   }).join("") || "<p>Your cart is empty.</p>";
+  const discount = promoApplied && total >= 1000 ? Math.round(total * 0.15) : 0;
   $("#cartCount").textContent = count;
-  $("#cartTotal").textContent = "৳" + total;
+  $("#cartSubtotal").textContent = "৳" + total;
+  $("#discountRow").hidden = discount === 0;
+  $("#cartDiscount").textContent = "−৳" + discount;
+  $("#cartTotal").textContent = "৳" + (total - discount);
   document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => addToCart(+b.dataset.inc));
   document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => {
     const id = +b.dataset.dec, qty = cart.get(id) - 1;
@@ -109,6 +114,14 @@ $("#cartBtn").onclick = () => $("#drawer").classList.add("open");
 $("#closeCart").onclick = () => $("#drawer").classList.remove("open");
 $("#menuBtn").onclick = () => $("#nav").classList.toggle("open");
 $("#copyCode").onclick = async () => { await navigator.clipboard.writeText("FRESH15"); toast("Code copied: FRESH15"); };
+$("#promoBtn").onclick = () => {
+  const code = $("#promoInput").value.trim().toUpperCase();
+  const subtotal = [...cart.entries()].reduce((s, [id, q]) => s + products.find(p => p.id === id).price * q, 0);
+  if (code !== "FRESH15") { promoApplied = false; $("#promoMsg").textContent = "Invalid promo code."; }
+  else if (subtotal < 1000) { promoApplied = false; $("#promoMsg").textContent = "FRESH15 needs an order over ৳1,000. Add ৳" + (1000 - subtotal) + " more."; }
+  else { promoApplied = true; $("#promoMsg").textContent = "Promo applied: 15% off 🎉"; }
+  renderCart();
+};
 $("#checkout").onclick = () => {
   if (!cart.size) return toast("Cart is empty");
   cart.clear(); renderCart(); $("#drawer").classList.remove("open");

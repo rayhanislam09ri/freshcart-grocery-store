@@ -57,3 +57,8 @@ footer small{grid-column:1/-1;color:#94a3b8}
 #sort{padding:.7rem 1rem;border:1px solid #cbd5e1;border-radius:999px;background:#fff;cursor:pointer}
 .wish{position:absolute;top:.7rem;right:.7rem;width:2.2rem!important;height:2.2rem;border-radius:50%!important;background:#fff1f2!important;padding:0!important;font-size:1rem}
 .wish.active{background:#ffe4e6!important}
+.promo{display:flex;gap:.5rem}
+.promo input{flex:1;padding:.65rem .9rem;border:1px solid #cbd5e1;border-radius:.7rem;text-transform:uppercase}
+.promo button{width:auto!important;height:auto!important;border-radius:.7rem!important;padding:.65rem 1.1rem;background:var(--green)!important;color:#fff;font-weight:700}
+.promo-msg{font-size:.85rem;color:var(--green);min-height:1rem}
+.total.sub{font-size:.95rem;color:#475569}
