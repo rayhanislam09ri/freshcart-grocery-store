@@ -62,7 +62,25 @@ function addMsg(text, who) {
   $("#chatMsgs").scrollTop = $("#chatMsgs").scrollHeight;
 }
 function botReply(q) {
-  return "Thanks for your message! Our team will reply soon. Meanwhile you can browse products above.";
+  const found = products.find(p => q.includes(p.name.toLowerCase().split(" ")[0].toLowerCase())
+    || q.includes(p.cat.toLowerCase().split(" ")[0]));
+  if (/(salam|hello|hi|assalamu)/.test(q))
+    return "Wa alaikum assalam! 😊 Ki lagbe bolun — product er dam, delivery charge ba offer niye ask korte paren.";
+  if (/(delivery|charge|pathano|koto khon|time)/.test(q))
+    return "Delivery charge ৳60 inside Savar, and FREE on orders of ৳1,500+. Delivery time about 45 minutes (8 AM – 10 PM).";
+  if (/(offer|discount|promo|code|char)/.test(q))
+    return "Today's offer: use code FRESH15 for 15% off on orders over ৳1,000. Apply it in the cart before checkout 🎉";
+  if (/(order|kinbo|kinte|buy|checkout)/.test(q))
+    return "Ordering is easy: tap 'Add to cart' on products, open the cart (🛒 top right), then Checkout with your name, mobile and address. Cash on delivery available.";
+  if (/(payment|bkash|nagad|cash|taka dibo)/.test(q))
+    return "We accept Cash on Delivery, bKash and Nagad. Pay only when your order arrives.";
+  if (/(dam|price|koto)/.test(q) && found)
+    return found.icon + " " + found.name + " (" + found.unit + ") — ৳" + found.price + " (was ৳" + found.old + "), rating ★" + ratings[found.id][0] + (stock[found.id] ? ", in stock." : ", currently out of stock.");
+  if (found)
+    return found.icon + " " + found.name + " is ৳" + found.price + " for " + found.unit + ". Search '" + found.name + "' above and tap Add to cart.";
+  if (/(fresh|vegetable|shobji|fruit|fol)/.test(q))
+    return "Today's fresh picks: 🍅 Fresh Tomato ৳80/kg, 🍌 Banana ৳120/dozen, 🥛 Fresh Milk ৳90/litre. See all in the Products section.";
+  return "Sorry, bujhte parini 🙏 Ask me like: 'Rice er dam koto?', 'Delivery charge koto?' or 'Offer ache?'";
 }
 function sendChat(text) {
   if (!text.trim()) return;
