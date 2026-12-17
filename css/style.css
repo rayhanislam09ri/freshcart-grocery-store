@@ -42,3 +42,7 @@ footer small{grid-column:1/-1;color:#94a3b8}
 .toast{position:fixed;bottom:1.2rem;left:50%;transform:translate(-50%,80px);background:#14532d;color:#fff;padding:.8rem 1.4rem;border-radius:999px;transition:.3s;z-index:30}
 .toast.show{transform:translate(-50%,0)}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:1rem 5%}.nav.open{display:flex}#menuBtn{display:inline-block}}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--dark);color:#fff;padding:.7rem 1.2rem;z-index:50;border-radius:0 0 .8rem 0}
+.skip-link:focus{left:0}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
