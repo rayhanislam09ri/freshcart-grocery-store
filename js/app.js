@@ -21,7 +21,8 @@ const ratings = {1:[4.8,124],2:[4.6,58],3:[4.9,210],4:[4.7,96],5:[4.8,180],6:[4.
 const stock = {1:24,2:8,3:30,4:15,5:12,6:9,7:40,8:18,9:6,10:0};
 let activeCat = "All";
 let sortBy = "featured";
-const cart = new Map();
+const cart = new Map(JSON.parse(localStorage.getItem("freshcart_cart") || "[]")
+  .filter(([id]) => products.some(p => p.id === id)));
 const wishlist = new Set(JSON.parse(localStorage.getItem("freshcart_wishlist") || "[]"));
 const $ = (s) => document.querySelector(s);
 
@@ -82,6 +83,7 @@ function addToCart(id) {
 }
 
 function renderCart() {
+  localStorage.setItem("freshcart_cart", JSON.stringify([...cart.entries()]));
   let count = 0, total = 0;
   $("#cartItems").innerHTML = [...cart.entries()].map(([id, qty]) => {
     const p = products.find(x => x.id === id);
