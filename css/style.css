@@ -62,3 +62,6 @@ footer small{grid-column:1/-1;color:#94a3b8}
 .promo button{width:auto!important;height:auto!important;border-radius:.7rem!important;padding:.65rem 1.1rem;background:var(--green)!important;color:#fff;font-weight:700}
 .promo-msg{font-size:.85rem;color:var(--green);min-height:1rem}
 .total.sub{font-size:.95rem;color:#475569}
+.ship p{font-size:.88rem;font-weight:600;color:var(--dark);margin-bottom:.4rem}
+.ship-bar{height:.6rem;background:#e2e8f0;border-radius:999px;overflow:hidden}
+#shipFill{height:100%;width:0;background:linear-gradient(90deg,#22c55e,#15803d);transition:width .4s}

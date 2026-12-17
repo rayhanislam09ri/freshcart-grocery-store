@@ -97,7 +97,15 @@ function renderCart() {
   $("#cartSubtotal").textContent = "৳" + total;
   $("#discountRow").hidden = discount === 0;
   $("#cartDiscount").textContent = "−৳" + discount;
-  $("#cartTotal").textContent = "৳" + (total - discount);
+  const payable = total - discount;
+  const delivery = payable === 0 ? 0 : payable >= 1500 ? 0 : 60;
+  $("#cartDelivery").textContent = delivery === 0 && payable > 0 ? "FREE" : "৳" + delivery;
+  $("#cartTotal").textContent = "৳" + (payable + delivery);
+  const pct = Math.min(100, Math.round(payable / 1500 * 100));
+  $("#shipFill").style.width = pct + "%";
+  $("#shipMsg").textContent = payable >= 1500
+    ? "🎉 You unlocked FREE delivery!"
+    : "Add ৳" + (1500 - payable) + " more for FREE delivery";
   document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => addToCart(+b.dataset.inc));
   document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => {
     const id = +b.dataset.dec, qty = cart.get(id) - 1;
