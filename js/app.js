@@ -22,6 +22,7 @@ const stock = {1:24,2:8,3:30,4:15,5:12,6:9,7:40,8:18,9:6,10:0};
 let activeCat = "All";
 let sortBy = "featured";
 const cart = new Map();
+const wishlist = new Set(JSON.parse(localStorage.getItem("freshcart_wishlist") || "[]"));
 const $ = (s) => document.querySelector(s);
 
 function toast(msg) {
@@ -49,6 +50,7 @@ function renderProducts() {
   if (sortBy === "rating") list.sort((a, b) => ratings[b.id][0] - ratings[a.id][0]);
   $("#grid").innerHTML = list.map(p => `
     <article class="card">
+      <button class="wish ${wishlist.has(p.id) ? "active" : ""}" data-wish="${p.id}" aria-label="Toggle wishlist">${wishlist.has(p.id) ? "❤️" : "🤍"}</button>
       <span class="badge">-${Math.round((1 - p.price / p.old) * 100)}%</span>
       <div class="icon">${p.icon}</div>
       <h3>${p.name}</h3><small>${p.cat} · ${p.unit}</small>
@@ -60,6 +62,16 @@ function renderProducts() {
   $("#empty").hidden = list.length > 0;
   document.querySelectorAll("[data-add]").forEach(b =>
     b.addEventListener("click", () => addToCart(+b.dataset.add)));
+  document.querySelectorAll("[data-wish]").forEach(b =>
+    b.addEventListener("click", () => toggleWish(+b.dataset.wish)));
+  $("#wishCount").textContent = wishlist.size;
+}
+
+function toggleWish(id) {
+  wishlist.has(id) ? wishlist.delete(id) : wishlist.add(id);
+  localStorage.setItem("freshcart_wishlist", JSON.stringify([...wishlist]));
+  renderProducts();
+  toast(wishlist.has(id) ? "Added to wishlist" : "Removed from wishlist");
 }
 
 function addToCart(id) {
@@ -90,6 +102,7 @@ function renderCart() {
 $("#search").addEventListener("input", renderProducts);
 $("#sort").addEventListener("change", (e) => { sortBy = e.target.value; renderProducts(); });
 $("#searchBtn").onclick = () => { $("#search").focus(); $("#products").scrollIntoView({ behavior: "smooth" }); };
+$("#wishBtn").onclick = () => toast(wishlist.size ? wishlist.size + " item(s) in your wishlist" : "Your wishlist is empty");
 $("#cartBtn").onclick = () => $("#drawer").classList.add("open");
 $("#closeCart").onclick = () => $("#drawer").classList.remove("open");
 $("#menuBtn").onclick = () => $("#nav").classList.toggle("open");

@@ -55,3 +55,5 @@ footer small{grid-column:1/-1;color:#94a3b8}
 .card button:disabled{background:#cbd5e1;cursor:not-allowed}
 .tools{display:flex;gap:.6rem;flex-wrap:wrap}
 #sort{padding:.7rem 1rem;border:1px solid #cbd5e1;border-radius:999px;background:#fff;cursor:pointer}
+.wish{position:absolute;top:.7rem;right:.7rem;width:2.2rem!important;height:2.2rem;border-radius:50%!important;background:#fff1f2!important;padding:0!important;font-size:1rem}
+.wish.active{background:#ffe4e6!important}
